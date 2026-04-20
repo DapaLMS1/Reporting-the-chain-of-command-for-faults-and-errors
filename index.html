@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporting Chain of Command - Cert IV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-dark-purple: #532A8C;
+            --brand-light-purple: #9D8ABB;
+            --brand-bright-green: #7ABF49;
+            --brand-light-green: #96BF78;
+            --brand-light-grey: #F2F2F2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-light-grey);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            background-color: #e5e7eb; /* gray-200 */
+            color: #4b5563; /* gray-600 */
+            border-bottom: 3px solid transparent;
+        }
+        .tab-button.active {
+            background-color: white;
+            color: var(--brand-dark-purple);
+            border-color: var(--brand-dark-purple);
+        }
+        .tab-button:hover:not(.active) {
+            background-color: #f3f4f6; /* gray-100 */
+            color: var(--brand-light-purple);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Custom list styles */
+        .info-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .info-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--brand-bright-green);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex items-center justify-center min-h-screen p-4">
+
+    <div id="activity-container" class="w-full max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-2xl sm:text-3xl font-bold" style="color: var(--brand-dark-purple);">Reporting Faults: Chain of Command</h1>
+            <p class="text-slate-600 mt-2">Click on a role to understand what types of equipment faults and test failures should be escalated to them.</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-6">
+            <nav id="tabs-nav" class="flex flex-wrap gap-2" aria-label="Tabs">
+                <!-- Tab buttons will be inserted here -->
+            </nav>
+        </div>
+
+        <!-- Tab Content Area -->
+        <div id="tabs-content" class="bg-white p-4 border-t-2 border-slate-100">
+            <!-- Tab content panels will be inserted here -->
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DATA UPDATED FOR CERT IV / FAULT REPORTING FOCUS ---
+            const reportingData = [
+                {
+                    role: "CSSD Manager / Practice Manager",
+                    content: `
+                        <p class="text-slate-600 mb-4">
+                            <strong>Hospital (CSSD Manager):</strong> Oversees the facility's compliance with AS 5369:2023. Escalate major equipment breakdowns here when they threaten the department's ability to supply the hospital.<br><br>
+                            <strong>Private Practice (Practice Manager):</strong> The ultimate authority for approving the budget for major repairs and calling out external technicians for severe machine faults.
+                        </p>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-3">Report to them for:</h3>
+                        <ul class="info-list text-slate-700">
+                            <li><strong>Major Equipment Breakdowns:</strong> Total failures of capital equipment (e.g., sterilisers, washer-disinfectors) that halt the reprocessing cycle.</li>
+                            <li><strong>Major Repair Approvals:</strong> When a fault requires authorising significant expenses for replacement parts or emergency technician call-outs.</li>
+                            <li><strong>Systemic Failures:</strong> Faults leading to critical compliance breaches that require facility-wide operational changes or major incident reporting.</li>
+                        </ul>
+                    `
+                },
+                {
+                    role: "IPC Practitioner / Infection Control Lead",
+                    content: `
+                        <p class="text-slate-600 mb-4">
+                            <strong>Hospital (IPC Practitioner) & Private Practice (IPC Lead):</strong> These roles handle the *patient safety consequences* of equipment or process faults. You must report testing and monitoring failures to them immediately.
+                        </p>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-3">Report to them for:</h3>
+                        <ul class="info-list text-slate-700">
+                            <li><strong>Indicator Failures:</strong> Immediate notification of a failed biological indicator or Class 5/6 chemical indicator to initiate a formal recall of affected RMDs.</li>
+                            <li><strong>Sterility Breaches:</strong> Faults in heat sealers or packaging materials that compromise the sterile barrier system of processed instruments.</li>
+                            <li><strong>Adverse Event Reporting:</strong> Documenting near-misses or systemic breaches caused by faulty equipment or failed reprocessing cycles.</li>
+                        </ul>
+                    `
+                },
+                {
+                    role: "Shift Supervisor / Senior Dental Assistant",
+                    content: `
+                        <p class="text-slate-600 mb-4">
+                            <strong>Hospital (Shift Supervisor) & Private Practice (Senior DA):</strong> Your direct supervisor is the first point of contact for immediate, day-to-day equipment faults and cycle errors on the floor.
+                        </p>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-3">Report to them for:</h3>
+                        <ul class="info-list text-slate-700">
+                            <li><strong>Minor Equipment Faults:</strong> First-line reporting for error codes, unusual noises, or minor leaks on washer-disinfectors, sterilisers, and ultrasonic cleaners.</li>
+                            <li><strong>Daily Testing Failures:</strong> Reporting abnormalities detected during routine daily testing (e.g., failed Bowie-Dick type tests or leak rate tests).</li>
+                            <li><strong>Immediate Bottlenecks:</strong> Notifying them when a machine fault stops the immediate workflow, requiring instruments to be rerouted to other equipment.</li>
+                        </ul>
+                    `
+                },
+                {
+                    role: "Biomedical Engineering / External Tech",
+                    content: `
+                        <p class="text-slate-600 mb-4">
+                            <strong>Hospital (Biomedical Engineering) & Private Practice (External Technician):</strong> The qualified personnel responsible for the technical diagnosis, repair, and mechanical validation of faulty equipment.
+                        </p>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-3">Communication usually involves:</h3>
+                        <ul class="info-list text-slate-700">
+                            <li><strong>Fault Logging:</strong> Providing them with highly detailed logs of error codes, cycle printouts, and the exact physical conditions when a machine failed.</li>
+                            <li><strong>Diagnostic Troubleshooting:</strong> Communicating specific machine behaviors (e.g., "fails during the vacuum phase") to help them pinpoint the mechanical fault.</li>
+                            <li><strong>Post-Repair Validation:</strong> Assisting in running specific test loads after a fault has been repaired to ensure the equipment is safe to return to service.</li>
+                        </ul>
+                    `
+                }
+            ];
+
+            const tabsNav = document.getElementById('tabs-nav');
+            const tabsContent = document.getElementById('tabs-content');
+
+            function initializeTabs() {
+                reportingData.forEach((item, index) => {
+                    // Create Tab Button
+                    const button = document.createElement('button');
+                    button.className = 'tab-button py-3 px-5 text-base font-medium rounded-t-lg';
+                    button.textContent = item.role;
+                    button.dataset.target = `tab-content-${index}`;
+                    if (index === 0) button.classList.add('active');
+                    tabsNav.appendChild(button);
+
+                    // Create Tab Content Panel
+                    const content = document.createElement('div');
+                    content.id = `tab-content-${index}`;
+                    content.className = 'tab-content p-2';
+                    content.innerHTML = item.content;
+                    if (index === 0) content.classList.add('active');
+                    tabsContent.appendChild(content);
+                });
+
+                addEventListeners();
+            }
+
+            function addEventListeners() {
+                tabsNav.addEventListener('click', (e) => {
+                    if (e.target.matches('.tab-button')) {
+                        const targetId = e.target.dataset.target;
+
+                        tabsNav.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                        e.target.classList.add('active');
+
+                        tabsContent.querySelectorAll('.tab-content').forEach(panel => panel.classList.remove('active'));
+                        document.getElementById(targetId).classList.add('active');
+                    }
+                });
+            }
+
+            initializeTabs();
+        });
+    </script>
+</body>
+</html>
